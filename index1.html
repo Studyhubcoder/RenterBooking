@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="home-resort-villa-rental-logo-design_106330-363.avif" type="image/x-icon">
+  <title>123 Floor Room Booking</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #283e51, #485563);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      padding: 30px;
+      width: 100%;
+      max-width: 420px;
+      transition: all 0.3s ease-in-out;
+    }
+    h2 {
+      text-align: center;
+      color: #283e51;
+      margin-bottom: 20px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, select, button {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #283e51;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #1f2e3b;
+    }
+    .otp-section, .login-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .success {
+      text-align: center;
+      color: green;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="bookingContainer">
+    <h2>Room Booking - Floor 123</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+
+      <label for="room">Select Room</label>
+      <select id="room" required>
+        <option value="">-- Select Room --</option>
+        <option value="Room 1201">Room 1201</option>
+        <option value="Room 1202">Room 1202</option>
+        <option value="Room 1203">Room 1203</option>
+        <option value="Room 1204">Room 1204</option>
+      </select>
+
+      <button type="button" id="sendOtpBtn">Send OTP</button>
+
+      <div class="otp-section" id="otpSection">
+        <input type="text" id="otpInput" placeholder="Enter OTP" maxlength="6" />
+        <button type="button" id="verifyOtpBtn">Verify & Confirm Booking</button>
+      </div>
+    </form>
+    <div class="success" id="successMsg"></div>
+  </div>
+
+  <div class="container login-panel" id="loginPanel">
+    <h2>Renter Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Enter Email" required />
+      <input type="password" id="loginPassword" placeholder="Enter Password" required />
+      <button type="button" id="loginBtn">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const otpSection = document.getElementById('otpSection');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const successMsg = document.getElementById('successMsg');
+    const bookingContainer = document.getElementById('bookingContainer');
+    const loginPanel = document.getElementById('loginPanel');
+    let generatedOtp = null;
+    let renterData = {};
+
+    // Send OTP
+    sendOtpBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const room = document.getElementById('room').value;
+      if (!name || !email || !phone || !room) {
+        alert("Please fill in all fields before requesting OTP.");
+        return;
+      }
+      generatedOtp = Math.floor(100000 + Math.random() * 900000);
+      alert(`OTP sent to website owner: ${generatedOtp}`); // Simulated send
+      otpSection.style.display = 'flex';
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = 'OTP Sent';
+    });
+
+    // Verify OTP
+    verifyOtpBtn.addEventListener('click', () => {
+      const userOtp = document.getElementById('otpInput').value.trim();
+      if (userOtp === generatedOtp.toString()) {
+        successMsg.textContent = "✅ Booking Confirmed! Redirecting to Renter Login...";
+        otpSection.style.display = 'none';
+        renterData = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          room: document.getElementById('room').value,
+        };
+        localStorage.setItem("renterData", JSON.stringify(renterData));
+        setTimeout(() => {
+          bookingContainer.style.display = 'none';
+          loginPanel.style.display = 'block';
+        }, 2000);
+      } else {
+        alert("Invalid OTP. Please try again.");
+      }
+    });
+
+    // Login
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const loginEmail = document.getElementById('loginEmail').value.trim();
+      const loginPassword = document.getElementById('loginPassword').value.trim();
+      const storedData = JSON.parse(localStorage.getItem("renterData"));
+      if (storedData && loginEmail === storedData.email && loginPassword === "1234") {
+        window.location.href = "renter2.html"; // Redirect to renter page
+      } else {
+        alert("Invalid credentials. Use your booking email and password '1234'.");
+      }
+    });
+    verifyOtpBtn.addEventListener('click', () => {
+  const userOtp = document.getElementById('otpInput').value.trim();
+  if (userOtp === generatedOtp.toString()) {
+    successMsg.textContent = "✅ Booking Confirmed! Sending details to admin...";
+
+    const renterData = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      room: document.getElementById('room').value,
+      floor: 123
+    };
+
+    // Save renter info locally
+    let allRenters = JSON.parse(localStorage.getItem("renters")) || [];
+    allRenters.push(renterData);
+    localStorage.setItem("renters", JSON.stringify(allRenters));
+    localStorage.setItem("currentRenter", renterData.email);
+
+    // ✅ Send booking data via EmailJS
+    emailjs.send("officalgameranuj@gmail.com", renterData)
+      .then(() => {
+        alert("📧 Booking info sent to admin successfully!");
+        setTimeout(() => {
+          bookingContainer.style.display = 'none';
+          loginPanel.style.display = 'block';
+        }, 2000);
+      })
+      .catch((error) => {
+        console.error("EmailJS Error:", error);
+        alert("Error sending email. Please check EmailJS configuration.");
+      });
+  } else {
+    alert("Invalid OTP. Please try again.");
+  }
+});
+
+        function sendEmail() {
+            Email.send({
+                Host: "smtp.gmail.com",
+        
+                To: 'officalgameranuj@gmail.com',
+                From: "officalgameranuj@gmail.com",
+                Subject: "Sending Email using javascript",
+                Body: "Well that was easy!!",
+            })
+                .then(function (message) {
+                    alert("mail sent successfully")
+                });
+        }
+  </script>
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+</body>
+</html>

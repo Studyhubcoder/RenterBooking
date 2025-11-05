@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="home-resort-villa-rental-logo-design_106330-363.avif" type="image/x-icon">
+  <title>Renter Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .dashboard {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+    h2 {
+      color: #185a9d;
+    }
+    p {
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background: #c0392b;
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #a93226;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>🏨 Welcome to Your Renter Dashboard</h2>
+    <div id="renterDetails"></div>
+    <button id="logoutBtn">Logout</button>
+    
+  </div>
+
+  <script>
+    const renterData = JSON.parse(localStorage.getItem("renterData"));
+    const detailsDiv = document.getElementById("renterDetails");
+
+    if (renterData) {
+      detailsDiv.innerHTML = `
+        <p><strong>Name:</strong> ${renterData.name}</p>
+        <p><strong>Email:</strong> ${renterData.email}</p>
+        <p><strong>Phone:</strong> ${renterData.phone}</p>
+        <p><strong>Room:</strong> ${renterData.room}</p>
+        <p><strong>Floor:</strong> 123</p>
+      `;
+    } else {
+      detailsDiv.innerHTML = `<p>No booking found. Please book a room first.</p>`;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("renterData");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
